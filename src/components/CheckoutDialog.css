@@ -1,0 +1,45 @@
+.checkout {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(11, 13, 16, 0.25);
+  color: var(--ink);
+}
+
+.checkout::backdrop {
+  background: rgba(11, 13, 16, 0.45);
+}
+
+.checkout__inner {
+  padding: 28px;
+}
+
+.checkout h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.checkout p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.checkout__note {
+  color: var(--gray-600);
+}
+
+.checkout__close {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}

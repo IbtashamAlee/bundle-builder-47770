@@ -1,0 +1,133 @@
+/* Design tokens taken from the Figma file (Frame 1735). */
+:root {
+  --font: 'Gilroy', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --purple: #4e2fd2;
+  --purple-70: rgba(78, 47, 210, 0.7);
+  --obsidian: #0b0d10;
+  --ink: #1f1f1f;
+  --ink-75: rgba(31, 31, 31, 0.75);
+  --label: #484848;
+  --price: #575757;
+  --strike-red: #d8392b;
+  --gray-700: #525963;
+  --gray-600: #6f7882;
+  --gray-500: #a8b2bd;
+  --gray-400: #ced6de;
+  --gray-200: #f0f4f7;
+  --chip-border: #cccccc;
+  --chip-active: #0aa288;
+  --success: #0aa288;
+  --panel: #edf4ff;
+  --rule: #8e8e8e;
+  --rule-soft: #c9d3e0;
+  --link: #0000ee;
+  --white: #ffffff;
+
+  --radius-panel: 10px;
+  --radius-card: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Page layout ---------- */
+.page {
+  max-width: 1188px;
+  margin: 0 auto;
+  padding: 49px 0 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 768px) 390px;
+  justify-content: center;
+  align-items: start;
+  gap: 30px;
+}
+
+.page__title {
+  display: none;
+}
+
+/* Between desktop and tablet: keep two columns with a fluid builder. */
+@media (max-width: 1240px) {
+  .page {
+    padding-inline: 24px;
+    gap: 24px;
+  }
+}
+
+/* Tablet (Frame 1736): one column, review panel underneath. */
+@media (max-width: 1099px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 900px;
+    padding-top: 32px;
+  }
+}
+
+/* Phone (iPhone frame). */
+@media (max-width: 639px) {
+  .page {
+    padding: 20px 0 0;
+    gap: 20px;
+  }
+
+  .page__title {
+    display: block;
+    margin: 0 20px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--obsidian);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

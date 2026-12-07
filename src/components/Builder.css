@@ -1,0 +1,200 @@
+/* Figma Frame 8234: 768px column, 13px between steps. */
+.builder {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+.step {
+  border-radius: var(--radius-panel);
+  scroll-margin-top: 16px;
+}
+
+/* Open step sits on the blue panel (Frame 538: padding-top 15). */
+.step--open {
+  background: var(--panel);
+  padding-top: 15px;
+  padding-bottom: 20px;
+}
+
+.step__label {
+  margin: 0;
+  padding: 0 15px 7px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.step__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.step__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 17px 15px;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.step--open .step__header {
+  padding: 13px 15px 12px;
+  border-bottom: 0;
+}
+
+.step__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #5e6670;
+}
+
+.step__title {
+  flex: 1;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--obsidian);
+}
+
+.step__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--purple);
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Desktop design: collapsed steps show only the caret. */
+.step__count--collapsed {
+  display: none;
+}
+
+.step__panel {
+  padding: 0 15px;
+}
+
+.step__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* An odd last card is centred at the width of one column (as in the design). */
+.step__grid--odd > :last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 7.5px);
+}
+
+.step__next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  margin: 15px auto 0;
+  padding: 5px 24px;
+  border: 1px solid var(--purple);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--purple);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.step__next:hover {
+  background: var(--purple);
+  color: var(--white);
+}
+
+/* Tablet: all of a step's cards in one row of vertical cards. */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .step__grid,
+  .step__grid--odd {
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 12px;
+  }
+
+  .step__grid--odd > :last-child {
+    grid-column: auto;
+    width: auto;
+    justify-self: stretch;
+  }
+
+  /* Keep one- or two-card steps from stretching too wide. */
+  .step__grid > :only-child {
+    max-width: 260px;
+  }
+}
+
+/* Phone: single column of horizontal cards; counts show on every step. */
+@media (max-width: 639px) {
+  .builder {
+    gap: 8px;
+  }
+
+  .step {
+    border-radius: 0;
+  }
+
+  .step__label {
+    padding-inline: 20px;
+    font-size: 10px;
+  }
+
+  .step__header,
+  .step--open .step__header {
+    padding: 12px 20px;
+  }
+
+  .step__title {
+    font-size: 18px;
+  }
+
+  .step__count--collapsed {
+    display: inline;
+  }
+
+  .step__panel {
+    padding: 0 12px;
+  }
+
+  .step__grid,
+  .step__grid--odd {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .step__grid--odd > :last-child {
+    width: auto;
+    justify-self: stretch;
+  }
+
+  .step__next {
+    width: 100%;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .step__title {
+    font-size: 16px;
+  }
+}

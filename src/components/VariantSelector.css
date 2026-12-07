@@ -1,0 +1,49 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  min-width: 63px;
+  padding: 1px 7px 1px 5px;
+  border: 0.5px solid var(--chip-border);
+  border-radius: 2px;
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.chip:hover {
+  border-color: #9aa3ad;
+}
+
+.chip--active {
+  border: 1px solid var(--gray-700);
+  padding-inline: 4.5px 6.5px;
+}
+
+/* Design: the active colour that is already in the system is teal. */
+.chip--in-system {
+  border-color: var(--chip-active);
+  background: #f3fcfa;
+}
+
+.chip__thumb {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.chip__label {
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  font-weight: 500;
+  color: var(--ink);
+}

@@ -1,0 +1,68 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepper__btn {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--gray-200);
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  /* Larger hit area without changing the drawn size. */
+  position: relative;
+}
+
+.stepper__btn::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+.stepper__btn:hover:not(:disabled) {
+  background: #e3e9ef;
+}
+
+.stepper__btn:disabled {
+  cursor: not-allowed;
+  background: var(--white);
+  border-color: var(--gray-400);
+  color: var(--gray-400);
+}
+
+.stepper__value {
+  min-width: 14px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--obsidian);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Review panel: white buttons on the blue panel. */
+.stepper--summary .stepper__btn {
+  background: var(--white);
+}
+
+.stepper--summary .stepper__btn:hover:not(:disabled) {
+  background: #f6f8fb;
+}
+
+.stepper--summary .stepper__value {
+  min-width: 22px;
+}
+
+/* Locked (e.g. required hub): both buttons greyed out. */
+.stepper--locked .stepper__btn:disabled {
+  background: #e9ecef;
+  border-color: #b9c1ca;
+  color: var(--gray-700);
+}
